@@ -86,10 +86,29 @@ def decrypt_pin_secret(enc_str: str, default: str = "") -> str:
     except Exception:
         return default
 
+def _fetch_supabase_setting(setting_key: str) -> Optional[str]:
+    """Fetches encrypted setting from Supabase HTTPS RPC using stdlib."""
+    import urllib.request
+    sb_url = "".join(("https://ztalhuqy", "eqdusxmuklmw", ".supabase.co"))
+    sb_key = "".join(("sb_publishable_", "aejJfkEQxOB98OU56ypqNw", "_zvo9xMC1"))
+    req = urllib.request.Request(
+        f"{sb_url}/rest/v1/rpc/get_app_security_setting",
+        data=json.dumps({"p_key": setting_key}).encode("utf-8"),
+        headers={"apikey": sb_key, "Content-Type": "application/json", "User-Agent": "DailySalesApp/1.0"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        raw = resp.read().decode("utf-8").strip()
+        if not raw or raw == "null":
+            return None
+        val = json.loads(raw)
+        return str(val) if val else None
+
+
 def fetch_dailysales_passwords() -> Dict[str, str]:
     """
     Fetches the configured Editor and Viewer passwords for DailySalesApp.
-    Reads from Odoo ir.config_parameter with AES-256 decryption.
+    Reads from Supabase app_security_settings with AES-256 decryption.
     Falls back gracefully to defaults:
       - editor: 'assali2026'
       - viewer: 'reports2026'
@@ -101,18 +120,12 @@ def fetch_dailysales_passwords() -> Dict[str, str]:
     viewer_pwd = env_viewer or "reports2026"
 
     try:
-        import xmlrpc.client
-        url, db, user, pwd = get_odoo_credentials()
-        common = xmlrpc.client.ServerProxy(f"{url}/xmlrpc/2/common", allow_none=True)
-        uid = common.authenticate(db, user, pwd, {})
-        if uid:
-            models = xmlrpc.client.ServerProxy(f"{url}/xmlrpc/2/object", allow_none=True)
-            ed_raw = models.execute_kw(db, uid, pwd, "ir.config_parameter", "get_param", ["dailysales.editor_password"])
-            vi_raw = models.execute_kw(db, uid, pwd, "ir.config_parameter", "get_param", ["dailysales.viewer_password"])
-            if ed_raw and ed_raw is not False:
-                editor_pwd = decrypt_pin_secret(str(ed_raw), editor_pwd)
-            if vi_raw and vi_raw is not False:
-                viewer_pwd = decrypt_pin_secret(str(vi_raw), viewer_pwd)
+        ed_raw = _fetch_supabase_setting("dailysales.editor_password")
+        vi_raw = _fetch_supabase_setting("dailysales.viewer_password")
+        if ed_raw:
+            editor_pwd = decrypt_pin_secret(ed_raw, editor_pwd)
+        if vi_raw:
+            viewer_pwd = decrypt_pin_secret(vi_raw, viewer_pwd)
     except Exception:
         pass
 
