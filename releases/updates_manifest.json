@@ -1,0 +1,38 @@
+{
+  "ShelfChecker": {
+    "latest_version": "1.6",
+    "download_url": "https://raw.githubusercontent.com/amaacc/alassali-sales/main/releases/ShelfChecker.apk",
+    "fallback_urls": [
+      "https://raw.githubusercontent.com/amaacc/alassali-sales/main/releases/ShelfChecker.apk?bucket=amazonaws.com",
+      "https://github.com/amaacc/alassali-sales/releases/download/v1.6/ShelfChecker.apk"
+    ],
+    "is_mandatory": true,
+    "release_date": "2026-11-16 12:30:48",
+    "release_notes": "v1.6: التحقق من التحديث في نفس يوم البحث، خيارات سياسة التحديث (نفس اليوم، 6، 12، 24 ساعة، بدون)، جعل الاستعلام السريع وقائمة سعر الشاطئ هما الافتراضيان."
+  },
+  "FastInventory": {
+    "latest_version": "1.07",
+    "download_url": "https://raw.githubusercontent.com/amaacc/alassali-sales/main/releases/FastInventory.apk",
+    "is_mandatory": true,
+    "release_notes": "تحديث v1.07: تثبيت ومزامنة اسم الجهاز مع لوحة التحكم Odoo ومنع استبداله تلقائياً، وتحديثات استقرار فحص التحديثات.",
+    "published_at": "2026-11-11 17:10:10",
+    "release_date": "2026-12-03 10:53:24"
+  },
+  "FastReceive": {
+    "latest_version": "1.08",
+    "download_url": "https://raw.githubusercontent.com/amaacc/alassali-sales/main/releases/FastReceive.apk",
+    "fallback_urls": [
+      "https://github.com/amaacc/alassali-sales/releases/download/v1.08/FastReceive.apk"
+    ],
+    "is_mandatory": true,
+    "release_date": "2026-11-17 18:01:24",
+    "release_notes": "• تحديث v1.08: إصلاح البحث برقم أمر الشراء؛ إمكانية إدخال الأرقام مباشرة بدون حرف P مع المطابقة الدقيقة الفورية للطلب ومنع تداخل نتائج أرقام فواتير الموردين."
+  },
+  "ShowroomChecker_Android": {
+    "latest_version": "1.0",
+    "download_url": "https://raw.githubusercontent.com/amaacc/alassali-sales/main/releases/ShowroomChecker.apk",
+    "is_mandatory": false,
+    "release_notes": "• تحسينات عامة في الأداء والسرعة وتوافق البيانات.",
+    "release_date": "2026-10-18 16:25:34"
+  }
+}
