@@ -34,5 +34,12 @@
     "is_mandatory": false,
     "release_notes": "• تحديث v1.1: نقل سجل الأجهزة إلى Supabase بعيداً عن Odoo مع فحص التحديثات عبر GitHub.",
     "release_date": "2026-12-03 12:07:02"
+  },
+  "PriceComparatorMobile": {
+    "latest_version": "1.1",
+    "download_url": "https://raw.githubusercontent.com/amaacc/alassali-sales/main/releases/PriceComparatorMobile.apk",
+    "is_mandatory": true,
+    "release_date": "2026-12-19 15:18:21",
+    "release_notes": "• تحديث v1.1: تحسينات عامة في المزامنة والاستقرار."
   }
 }
